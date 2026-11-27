@@ -721,6 +721,24 @@ app.post(`${BASE}/channels/:channel/messages/:message/ack`, getToken, async (req
     catch (e) { handleError(res, e); }
 });
 
+// Recent mentions inbox (used by Discofi). Without this route older proxies return 404.
+app.get(`${BASE}/users/@me/mentions`, getToken, async (req, res) => {
+    try {
+        // Forward the client's pagination/filter options, but never the proxy token.
+        const params = {};
+        Object.keys(req.query).forEach(key => {
+            if (key !== "token") params[key] = req.query[key];
+        });
+        if (params.limit === undefined) params.limit = 25;
+        const response = await axios.get(`${DEST_BASE}/users/@me/mentions`, {
+            headers: res.locals.headers,
+            params
+        });
+        res.send(response.data);
+    }
+    catch (e) { handleError(res, e); }
+});
+
 // Get user info (out of the info sent officially by Discord API, only the user ID is used, but the proxy uses this route for sending auto update info too)
 app.get(`${BASE}/users/@me`, getToken, async (req, res) => {
     try {
