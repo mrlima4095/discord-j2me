@@ -119,7 +119,9 @@ public class StandardHTTP extends HTTP {
 		else if (clientUa.length() != 0 && !clientUa.endsWith(" ")) {
 			clientUa += " ";
 		}
-		clientUa += "BlueWAPServer/" + AppBase.instance.getAppProperty("MIDlet-Version");
+		String ver = "5.4.0";
+		try { ver = com.gtrxac.discord.App.VERSION_NAME; } catch (Throwable e) {}
+		clientUa += "BlueWAPServer/" + ver;
 		setHeader("User-Agent", clientUa);
 //#endif
 

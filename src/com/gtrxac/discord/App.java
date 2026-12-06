@@ -13,52 +13,7 @@ public class App extends MIDlet implements Strings {
 	public static final String VERSION_NAME = "5.4.0 beta3";
 
 	// Should match the app's jar file name (used by auto update system)
-	public static final String VERSION_VARIANT =
-//#ifdef DEBUG_VERSION
-	"debug";
-//#endif
-//#ifdef MIDP2_VERSION
-	"midp2";
-//#endif
-//#ifdef S40V3_VERSION
-	"s40v3";
-//#endif
-//#ifdef NOKIA_128PX_VERSION
-	"nokia_128px";
-//#endif
-//#ifdef NOKIA_128PX_TLS_VERSION
-	"nokia_128px_tls";
-//#endif
-//#ifdef S40V2
-	"s40v2hi";
-//#endif
-//#ifdef MIDP2_ALT
-	"midp2_alt";
-//#endif
-//#ifdef MIDP2_ALT_TLS
-	"midp2_alt_tls";
-//#endif
-//#ifdef S60V2
-	"s60v2";
-//#endif
-//#ifdef BLACKBERRY
-	"blackberry";
-//#endif
-//#ifdef SAMSUNG_FULL
-	"samsung";
-//#endif
-//#ifdef SAMSUNG_100KB
-	"samsung_100kb";
-//#endif
-//#ifdef LG
-	"lg";
-//#endif
-//#ifdef JL_VERSION
-	"jl";
-//#endif
-//#ifdef JL_TLS_VERSION
-	"jl_tls";
-//#endif
+	public static final String VERSION_VARIANT = "midp2_embedded";
 
 	public static final long DISCORD_EPOCH = 1420070400000L;
 
@@ -233,6 +188,16 @@ public class App extends MIDlet implements Strings {
 	public static void setHostBridge(HostBridge bridge) {
 		hostBridge = bridge;
 		if (WrapperCanvas.instance != null) WrapperCanvas.instance.refreshHostCommands();
+	}
+
+	/** Opens Discord About screen from host. */
+	public static void openAboutFromHost(MIDlet app, Runnable onExit) {
+		open(app, onExit);
+		if (disp != null) {
+			try {
+				disp.setCurrent(new AboutScreen());
+			} catch (Throwable t) {}
+		}
 	}
 
 	/** Opens the channel where a host-side notification occurred. */
