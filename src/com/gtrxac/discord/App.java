@@ -17,6 +17,10 @@ public class App extends MIDlet implements Strings {
 
 	public static final long DISCORD_EPOCH = 1420070400000L;
 
+	public static volatile boolean hostAboutReturn = false;
+	static Runnable exitHandler;
+	static void runHostExit() { if (exitHandler != null) exitHandler.run(); }
+
 	static MyDisplay disp;
 
 	static GatewayThread gateway;
@@ -192,6 +196,7 @@ public class App extends MIDlet implements Strings {
 
 	/** Opens Discord About screen from host. */
 	public static void openAboutFromHost(MIDlet app, Runnable onExit) {
+		hostAboutReturn = true;
 		open(app, onExit);
 		if (disp != null) {
 			try {
