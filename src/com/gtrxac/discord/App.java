@@ -18,7 +18,6 @@ public class App extends MIDlet implements Strings {
 	public static final long DISCORD_EPOCH = 1420070400000L;
 
 	public static volatile boolean hostAboutReturn = false;
-	static Runnable exitHandler;
 	static void runHostExit() { if (exitHandler != null) exitHandler.run(); }
 
 	static MyDisplay disp;
