@@ -351,7 +351,7 @@ public class AboutScreen extends KineticScrollingCanvas implements CommandListen
     public void commandAction(Command c, Displayable d) {
         if (App.hostAboutReturn) {
             App.hostAboutReturn = false;
-            App.runHostExit();
+            App.exitFromHostAbout();
             return;
         }
         App.disp.setCurrent(MainMenu.get(false));

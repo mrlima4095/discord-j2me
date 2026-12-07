@@ -18,7 +18,7 @@ public class App extends MIDlet implements Strings {
 	public static final long DISCORD_EPOCH = 1420070400000L;
 
 	public static volatile boolean hostAboutReturn = false;
-	static void runHostExit() { if (exitHandler != null) exitHandler.run(); }
+
 
 	static MyDisplay disp;
 
@@ -195,8 +195,9 @@ public class App extends MIDlet implements Strings {
 
 	/** Opens Discord About screen from host. */
 	public static void openAboutFromHost(MIDlet app, Runnable onExit) {
-		hostAboutReturn = true;
 		open(app, onExit);
+		// open() resets the flag for normal launches, so set it afterwards.
+		hostAboutReturn = true;
 		if (disp != null) {
 			try {
 				disp.setCurrent(new AboutScreen());
